@@ -56,6 +56,24 @@ test.describe('Global Navigation & Menu Interactions', () => {
     const mobileNav = page.locator('#mobile-menu');
     await expect(mobileNav).toBeVisible();
 
+    // Slides in from the left edge and covers the full height
+    await expect.poll(async () => (await mobileNav.boundingBox())?.x).toBe(0);
+    const box = (await mobileNav.boundingBox())!;
+    const viewport = page.viewportSize()!;
+    expect(box.y).toBe(0);
+    expect(box.height).toBe(viewport.height);
+    expect(box.width).toBeLessThan(viewport.width);
+
+    // Close with the close button, then by tapping outside the drawer
+    await mobileNav.getByRole('button', { name: 'Close navigation menu' }).click();
+    await expect(mobileNav).not.toBeVisible();
+    await menuButton.click();
+    await expect(mobileNav).toBeVisible();
+    await page.getByTestId('mobile-menu-backdrop').click({ position: { x: viewport.width - 10, y: 300 } });
+    await expect(mobileNav).not.toBeVisible();
+    await menuButton.click();
+    await expect(mobileNav).toBeVisible();
+
     // Close on Escape key
     await page.keyboard.press('Escape');
     await expect(mobileNav).not.toBeVisible();
