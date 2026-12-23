@@ -70,19 +70,12 @@ export default function Header({ activeSection }: HeaderProps) {
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Cloud & Architecture', href: '#cloud' },
-    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '#contact' },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsOpen(false);
-
-    // If it's the Blog link or another route
-    if (href.startsWith('/')) {
-      router.push(href);
-      return;
-    }
 
     // If we're not on the home page, navigate to home with the hash
     if (pathname !== '/') {
@@ -141,9 +134,7 @@ export default function Header({ activeSection }: HeaderProps) {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-1 bg-zinc-900/40 border border-zinc-800/50 rounded-full px-2 py-1.5 backdrop-blur-sm" aria-label="Desktop Main Navigation">
           {navLinks.map((link) => {
-            const isActive = link.href.startsWith('/')
-              ? pathname === link.href || (link.href === '/blog' && pathname.startsWith('/blog'))
-              : activeSection === link.href.slice(1);
+            const isActive = activeSection === link.href.slice(1);
             return (
               <a
                 key={link.name}
@@ -224,9 +215,7 @@ export default function Header({ activeSection }: HeaderProps) {
           >
             <nav className="px-6 py-6 flex flex-col gap-4" aria-label="Mobile Navigation">
               {navLinks.map((link) => {
-                const isActive = link.href.startsWith('/')
-                  ? location.pathname === link.href || (link.href === '/blog' && location.pathname.startsWith('/blog'))
-                  : activeSection === link.href.slice(1);
+                const isActive = activeSection === link.href.slice(1);
                 return (
                   <a
                     key={link.name}

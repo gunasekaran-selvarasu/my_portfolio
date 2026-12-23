@@ -37,16 +37,10 @@ jobs:
         run: |
           echo "Verifying build outputs..."
           test -f out/index.html || { echo "Missing out/index.html"; exit 1; }
-          test -f out/blog.html -o -f out/blog/index.html || { echo "Missing out/blog HTML"; exit 1; }
           test -f out/sitemap.xml || { echo "Missing out/sitemap.xml"; exit 1; }
           
-          # Check that blog posts are pre-rendered
-          grep -rq "Mastering AWS CloudFront" out/blog/ || { echo "Missing CloudFront pre-rendered post"; exit 1; }
-          grep -rq "Architecting Resilient PostgreSQL" out/blog/ || { echo "Missing PostgreSQL pre-rendered post"; exit 1; }
-          grep -rq "Achieving Sub-100ms TBT" out/blog/ || { echo "Missing TBT pre-rendered post"; exit 1; }
-          
-          # Check sitemap contains /blog
-          grep -q "https://guna.dev/blog" out/sitemap.xml || { echo "Sitemap missing /blog"; exit 1; }
+          # Check sitemap contains the homepage
+          grep -q "https://guna.dev/" out/sitemap.xml || { echo "Sitemap missing homepage"; exit 1; }
           
           echo "All static artifacts and SEO metadata verified successfully!"
 

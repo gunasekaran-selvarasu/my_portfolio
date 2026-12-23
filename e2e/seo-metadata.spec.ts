@@ -39,42 +39,6 @@ test.describe('SEO, Metadata, Structured Data & Robots/Sitemap', () => {
     expect(types).toContain('ItemList');
   });
 
-  test('Blog article has per-post metadata and TechArticle schema', async ({ page }) => {
-    await page.goto('/blog/achieving-sub-100ms-tbt-react-spas/');
-
-    // Per-post Title
-    await expect(page).toHaveTitle(/Achieving Sub-100ms TBT and 99\+ Lighthouse Scores/i);
-
-    // Per-post Canonical
-    const canonical = page.locator('link[rel="canonical"]');
-    await expect(canonical).toHaveAttribute('href', /https:\/\/guna\.dev\/blog\/achieving-sub-100ms-tbt-react-spas/);
-
-    // TechArticle Structured Data
-    const techArticleScript = page.locator('script[type="application/ld+json"]');
-    const scriptCount = await techArticleScript.count();
-    let foundTechArticle = false;
-
-    for (let i = 0; i < scriptCount; i++) {
-      const text = await techArticleScript.nth(i).textContent();
-      if (text) {
-        try {
-          const parsed = JSON.parse(text);
-          if (parsed['@type'] === 'TechArticle') {
-            foundTechArticle = true;
-            expect(parsed.headline).toContain('Achieving Sub-100ms TBT');
-            expect(parsed.author.name).toBe('Gunasekaran Selvarasu');
-            expect(parsed.datePublished).toBe('2026-01-20');
-            break;
-          }
-        } catch {
-          // ignore
-        }
-      }
-    }
-
-    expect(foundTechArticle).toBe(true);
-  });
-
   test('Sitemap.xml is valid XML and contains all routes', async ({ request }) => {
     const response = await request.get('/sitemap.xml');
     expect(response.status()).toBe(200);
@@ -83,10 +47,7 @@ test.describe('SEO, Metadata, Structured Data & Robots/Sitemap', () => {
     expect(text).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(text).toContain('<urlset');
     expect(text).toContain('https://guna.dev/');
-    expect(text).toContain('https://guna.dev/blog');
-    expect(text).toContain('https://guna.dev/blog/mastering-aws-cloudfront-nextjs-caching');
-    expect(text).toContain('https://guna.dev/blog/resilient-nodejs-postgresql-connection-pooling');
-    expect(text).toContain('https://guna.dev/blog/achieving-sub-100ms-tbt-react-spas');
+    expect(text).not.toContain('/blog');
   });
 
   test('Robots.txt allows crawlers and specifies sitemap URL', async ({ request }) => {
