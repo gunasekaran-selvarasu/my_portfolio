@@ -56,11 +56,17 @@ test.describe('Homepage Functionality & Interactions', () => {
     const experienceSection = page.locator('#experience');
     await expect(experienceSection).toBeVisible();
 
-    // The first item (Doodleblue) is expanded by default
-    await expect(page.getByText('Doodleblue Innovations')).toBeVisible();
-    await expect(page.getByText('Headed full-stack squads')).toBeVisible();
+    // The first item (current role at Sirasoft) is expanded by default
+    await expect(experienceSection.getByText('Sirasoft Consultancy Pvt Ltd')).toBeVisible();
+    await expect(experienceSection.getByText('Sep 2026 – Present')).toBeVisible();
+    await expect(experienceSection.getByRole('link', { name: /Visit FSqlStudio/i })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
 
-    // Click second item (W2S Solutions) to expand
+    // Expanding the previous role collapses the current one
+    await experienceSection.getByRole('button', { name: /Doodleblue Innovations/i }).click();
+    await expect(page.getByText('Headed full-stack squads')).toBeVisible();
+    await expect(experienceSection.getByRole('link', { name: /Visit FSqlStudio/i })).toHaveCount(0);
+
+    // Click the W2S Solutions item to expand
     const w2sButton = page.getByRole('button', { name: /Software Developer at W2S Solutions/i });
     if (await w2sButton.isVisible()) {
       await w2sButton.click();

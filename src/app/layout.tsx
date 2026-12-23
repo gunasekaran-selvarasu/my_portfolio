@@ -161,6 +161,10 @@ const structuredData = {
         addressRegion: 'Tamil Nadu',
         addressCountry: 'India',
       },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Sirasoft Consultancy Pvt Ltd',
+      },
       alumniOf: [
         {
           '@type': 'EducationalOrganization',

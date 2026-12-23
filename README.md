@@ -29,7 +29,7 @@ Engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tai
 - **Adaptive Glassmorphic Header**: IntersectionObserver scroll-spy with active navigation pills, smooth hash scrolling across routes, and animated mobile drawer menu.
 - **Hero Metrics**: Quick stats (5+ years experience, 15+ projects, AWS Cloud Practitioner) with spring interaction CTAs and responsive picture avatar.
 - **Bento Grid Skills**: Categorized technical competencies across React/Next.js ecosystem, backend microservices, SQL/NoSQL databases, and AWS cloud infrastructure.
-- **Career Timeline**: Interactive expandable experience accordion highlighting architectural achievements at Doodleblue Innovations, W2S Solutions, Genxlead, and Touchmark DesOps.
+- **Career Timeline**: Interactive expandable experience accordion highlighting architectural achievements at Sirasoft Consultancy, Doodleblue Innovations, W2S Solutions, Genxlead, and Touchmark DesOps.
 - **Filterable Projects**: Category filters (*Fullstack / SaaS*, *E-Commerce*, *Dashboards*, *React.js*, *Next.js*, *Laravel*) with Framer Motion layout transitions.
 - **Actionable Inquiries**: Copy-to-clipboard email card with visual feedback, direct WhatsApp chat links, and dynamic EmailJS contact form guarded with reCAPTCHA.
 
