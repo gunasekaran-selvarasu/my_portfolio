@@ -78,6 +78,11 @@ test.describe('Homepage Functionality & Interactions', () => {
     const projectsSection = page.locator('#projects');
     await expect(projectsSection).toBeVisible();
 
+    // Current product is listed, links to its site, and has no source link
+    await expect(projectsSection.getByRole('heading', { name: 'FSqlStudio (FSQL)' })).toBeVisible();
+    await expect(projectsSection.getByRole('link', { name: /live demo of FSqlStudio/i })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
+    await expect(projectsSection.getByRole('link', { name: /source code repository for FSqlStudio/i })).toHaveCount(0);
+
     // Initially all projects are shown
     await expect(projectsSection.getByText('Asian School of Business (ASB)')).toBeVisible();
 

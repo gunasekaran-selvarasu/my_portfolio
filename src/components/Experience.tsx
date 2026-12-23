@@ -27,10 +27,10 @@ export default function Experience() {
       summary: 'Working on FSqlStudio (FSQL), a modern SQL IDE that gives teams direct, read-only access to Oracle Fusion Cloud data.',
       bullets: [
         'Developing FSqlStudio, a web and desktop product for writing, running, and exporting SQL queries against Oracle Fusion.',
-        'Working across the stack with React.js, TypeScript, Redux Toolkit, Ant Design, and Tailwind CSS on the frontend, and Node.js, Express.js, and MongoDB on the backend.',
+        'Working across the stack with React.js, TypeScript, Redux Toolkit, Ant Design, and Tailwind CSS on the frontend, and Node.js, Express.js, MySQL, and the Qdrant vector database on the backend.',
         'Building with REST APIs and JWT-based authentication.'
       ],
-      tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'Redux Toolkit', 'Ant Design', 'Tailwind CSS', 'JWT', 'REST APIs'],
+      tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Qdrant', 'TypeScript', 'Redux Toolkit', 'Ant Design', 'Tailwind CSS', 'JWT', 'REST APIs'],
       product: { name: 'FSqlStudio', url: 'https://fsql.sirasoft.tech/' }
     },
     {

@@ -61,6 +61,15 @@ export default function Projects() {
 
   const projects: Project[] = [
     {
+      title: 'FSqlStudio (FSQL)',
+      category: 'Fullstack / SaaS',
+      description: 'Modern SQL IDE for Oracle Fusion Cloud with smart autocomplete, multi-tab queries, and one-click Excel export, available on web and desktop.',
+      architecture: 'React.js and TypeScript frontend with a Monaco-powered SQL editor, Redux Toolkit state, and Node.js/Express REST APIs with JWT authentication, backed by MySQL and a Qdrant vector database.',
+      tags: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MySQL', 'Qdrant', 'Redux Toolkit', 'Ant Design', 'Tailwind CSS', 'JWT', 'REST APIs'],
+      github: '#',
+      demo: 'https://fsql.sirasoft.tech/'
+    },
+    {
       title: 'Asian School of Business (ASB)',
       category: 'Fullstack / SaaS',
       description: 'Enterprise educational platform supporting academic portals, dynamic course scheduling, and real-time student dashboards.',
@@ -314,16 +323,20 @@ export default function Projects() {
                 {/* Footer Actions */}
                 <div className="relative p-6 pt-4 flex items-center justify-between">
                   <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" aria-hidden="true" />
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
-                    aria-label={`View GitHub source code repository for ${project.title}`}
-                  >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>Source Code</span>
-                  </a>
+                  {project.github !== '#' ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
+                      aria-label={`View GitHub source code repository for ${project.title}`}
+                    >
+                      <Github className="w-4 h-4" aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
+                  ) : (
+                    <span className="text-xs font-medium text-zinc-500">Private Source</span>
+                  )}
                   {project.demo !== '#' ? (
                     <a
                       href={project.demo}
