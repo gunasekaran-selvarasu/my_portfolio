@@ -22,38 +22,6 @@ test.describe('Visual UI Regression Snapshots', () => {
     });
   });
 
-  test('Blog directory visual snapshot matches design baseline', async ({ page, isMobile }) => {
-    await page.goto('/blog/', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
-
-    const deviceName = isMobile ? 'mobile' : 'desktop';
-    await page.screenshot({
-      path: `test-results/screenshots/blog-list-${deviceName}.png`,
-      fullPage: false,
-    });
-
-    await expect(page).toHaveScreenshot(`blog-list-${deviceName}.png`, {
-      maxDiffPixelRatio: 0.05,
-      animations: 'disabled',
-    });
-  });
-
-  test('Blog article visual snapshot matches design baseline', async ({ page, isMobile }) => {
-    await page.goto('/blog/achieving-sub-100ms-tbt-react-spas/', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
-
-    const deviceName = isMobile ? 'mobile' : 'desktop';
-    await page.screenshot({
-      path: `test-results/screenshots/blog-article-${deviceName}.png`,
-      fullPage: false,
-    });
-
-    await expect(page).toHaveScreenshot(`blog-article-${deviceName}.png`, {
-      maxDiffPixelRatio: 0.05,
-      animations: 'disabled',
-    });
-  });
-
   test('404 error page visual snapshot matches design baseline', async ({ page, isMobile }) => {
     await page.goto('/404.html', { waitUntil: 'networkidle' });
     await page.waitForTimeout(500);

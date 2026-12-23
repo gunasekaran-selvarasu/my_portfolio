@@ -161,6 +161,10 @@ const structuredData = {
         addressRegion: 'Tamil Nadu',
         addressCountry: 'India',
       },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Sirasoft Consultancy Pvt Ltd',
+      },
       alumniOf: [
         {
           '@type': 'EducationalOrganization',
@@ -215,6 +219,16 @@ const structuredData = {
         {
           '@type': 'SoftwareApplication',
           position: 1,
+          name: 'FSqlStudio',
+          url: 'https://fsql.sirasoft.tech/',
+          applicationCategory: 'Developer Application',
+          operatingSystem: 'Web, Desktop',
+          description:
+            'Modern SQL IDE for querying Oracle Fusion Cloud data, with smart autocomplete, multi-tab queries, and Excel export.',
+        },
+        {
+          '@type': 'SoftwareApplication',
+          position: 2,
           name: 'Asian School of Business (ASB)',
           applicationCategory: 'Educational Application',
           operatingSystem: 'Web',
@@ -223,7 +237,7 @@ const structuredData = {
         },
         {
           '@type': 'SoftwareApplication',
-          position: 2,
+          position: 3,
           name: 'Meii AI Platform',
           applicationCategory: 'Dashboard Application',
           operatingSystem: 'Web',
@@ -232,7 +246,7 @@ const structuredData = {
         },
         {
           '@type': 'SoftwareApplication',
-          position: 3,
+          position: 4,
           name: 'Sofa33 Customizer',
           applicationCategory: 'E-Commerce Application',
           operatingSystem: 'Web',
@@ -241,7 +255,7 @@ const structuredData = {
         },
         {
           '@type': 'SoftwareApplication',
-          position: 4,
+          position: 5,
           name: 'Dgiverse Web Application',
           applicationCategory: 'Business Application',
           operatingSystem: 'Web',
@@ -250,7 +264,7 @@ const structuredData = {
         },
         {
           '@type': 'SoftwareApplication',
-          position: 5,
+          position: 6,
           name: 'Tradewave International',
           applicationCategory: 'Trading Portal',
           operatingSystem: 'Web',

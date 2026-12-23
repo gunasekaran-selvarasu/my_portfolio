@@ -89,44 +89,4 @@ test.describe('Performance, Core Web Vitals & Asset Budgets', () => {
     await expect(lcpImage).toHaveAttribute('loading', 'eager');
     await expect(lcpImage).toHaveAttribute('fetchpriority', 'high');
   });
-
-  test('Blog article loads fast with zero layout shift and sub-1.5s LCP', async ({ page }) => {
-    await page.addInitScript(() => {
-      (window as any).__vitals = { lcp: 0, cls: 0 };
-
-      new PerformanceObserver((entryList) => {
-        const entries = entryList.getEntries();
-        const lastEntry = entries[entries.length - 1];
-        if (lastEntry) {
-          (window as any).__vitals.lcp = lastEntry.startTime;
-        }
-      }).observe({ type: 'largest-contentful-paint', buffered: true });
-
-      new PerformanceObserver((entryList) => {
-        for (const entry of entryList.getEntries() as any[]) {
-          if (!entry.hadRecentInput) {
-            (window as any).__vitals.cls += entry.value;
-          }
-        }
-      }).observe({ type: 'layout-shift', buffered: true });
-    });
-
-    const response = await page.goto('/blog/achieving-sub-100ms-tbt-react-spas/', { waitUntil: 'networkidle' });
-    expect(response?.status()).toBe(200);
-
-    const timing = await page.evaluate(() => {
-      const fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
-      return {
-        fcp: fcpEntry ? fcpEntry.startTime : 0,
-        lcp: (window as any).__vitals.lcp,
-        cls: (window as any).__vitals.cls,
-      };
-    });
-
-    console.log('📊 Blog Article Web Vitals:', timing);
-
-    expect(timing.fcp).toBeLessThan(1800);
-    expect(timing.lcp).toBeLessThan(2000);
-    expect(timing.cls).toBeLessThan(0.05);
-  });
 });

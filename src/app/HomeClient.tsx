@@ -41,7 +41,7 @@ export default function HomeClient() {
     };
   }, []);
 
-  // Handle smooth scroll when navigating to hash from /blog
+  // Handle smooth scroll when navigating to hash from another page
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       const hash = window.location.hash;

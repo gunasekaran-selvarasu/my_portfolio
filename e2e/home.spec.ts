@@ -56,11 +56,17 @@ test.describe('Homepage Functionality & Interactions', () => {
     const experienceSection = page.locator('#experience');
     await expect(experienceSection).toBeVisible();
 
-    // The first item (Doodleblue) is expanded by default
-    await expect(page.getByText('Doodleblue Innovations')).toBeVisible();
-    await expect(page.getByText('Headed full-stack squads')).toBeVisible();
+    // The first item (current role at Sirasoft) is expanded by default
+    await expect(experienceSection.getByText('Sirasoft Consultancy Pvt Ltd')).toBeVisible();
+    await expect(experienceSection.getByText('Sep 2026 – Present')).toBeVisible();
+    await expect(experienceSection.getByRole('link', { name: /Visit FSqlStudio/i })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
 
-    // Click second item (W2S Solutions) to expand
+    // Expanding the previous role collapses the current one
+    await experienceSection.getByRole('button', { name: /Doodleblue Innovations/i }).click();
+    await expect(page.getByText('Headed full-stack squads')).toBeVisible();
+    await expect(experienceSection.getByRole('link', { name: /Visit FSqlStudio/i })).toHaveCount(0);
+
+    // Click the W2S Solutions item to expand
     const w2sButton = page.getByRole('button', { name: /Software Developer at W2S Solutions/i });
     if (await w2sButton.isVisible()) {
       await w2sButton.click();
@@ -71,6 +77,11 @@ test.describe('Homepage Functionality & Interactions', () => {
   test('Projects section filters projects dynamically by category', async ({ page }) => {
     const projectsSection = page.locator('#projects');
     await expect(projectsSection).toBeVisible();
+
+    // Current product is listed, links to its site, and has no source link
+    await expect(projectsSection.getByRole('heading', { name: 'FSqlStudio (FSQL)' })).toBeVisible();
+    await expect(projectsSection.getByRole('link', { name: /live demo of FSqlStudio/i })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
+    await expect(projectsSection.getByRole('link', { name: /source code repository for FSqlStudio/i })).toHaveCount(0);
 
     // Initially all projects are shown
     await expect(projectsSection.getByText('Asian School of Business (ASB)')).toBeVisible();

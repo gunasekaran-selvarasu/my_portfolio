@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import { Briefcase, Calendar, ChevronDown, ChevronUp, ExternalLink, MapPin } from 'lucide-react';
 
 interface Position {
   role: string;
@@ -12,12 +12,27 @@ interface Position {
   summary: string;
   bullets: string[];
   tech: string[];
+  product?: { name: string; url: string };
 }
 
 export default function Experience() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   const experiences: Position[] = [
+    {
+      role: 'Software Developer',
+      company: 'Sirasoft Consultancy Pvt Ltd',
+      period: 'Sep 2026 – Present',
+      location: 'Chennai, India',
+      summary: 'Working on FSqlStudio (FSQL), a modern SQL IDE that gives teams direct, read-only access to Oracle Fusion Cloud data.',
+      bullets: [
+        'Developing FSqlStudio, a web and desktop product for writing, running, and exporting SQL queries against Oracle Fusion.',
+        'Working across the stack with React.js, TypeScript, Redux Toolkit, Ant Design, and Tailwind CSS on the frontend, and Node.js, Express.js, MySQL, and the Qdrant vector database on the backend.',
+        'Building with REST APIs and JWT-based authentication.'
+      ],
+      tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Qdrant', 'TypeScript', 'Redux Toolkit', 'Ant Design', 'Tailwind CSS', 'JWT', 'REST APIs'],
+      product: { name: 'FSqlStudio', url: 'https://fsql.sirasoft.tech/' }
+    },
     {
       role: 'Senior Software Engineer',
       company: 'Doodleblue Innovations',
@@ -186,6 +201,19 @@ export default function Experience() {
                               </li>
                             ))}
                           </ul>
+
+                          {exp.product && (
+                            <a
+                              href={exp.product.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+                              aria-label={`Visit ${exp.product.name} (opens in new tab)`}
+                            >
+                              <span>Visit {exp.product.name}</span>
+                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            </a>
+                          )}
 
                           {/* Tech Stack Badges */}
                           <div className="relative pt-4">

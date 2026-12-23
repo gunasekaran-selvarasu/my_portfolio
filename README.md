@@ -1,6 +1,6 @@
-# Gunasekaran Selvarasu — Senior Fullstack Developer Portfolio & Engineering Blog
+# Gunasekaran Selvarasu — Senior Fullstack Developer Portfolio
 
-A high-performance, accessible, and modern developer portfolio and architectural engineering blog built for **Gunasekaran Selvarasu — Senior Fullstack Developer & AWS Certified Cloud Practitioner**.
+A high-performance, accessible, and modern developer portfolio built for **Gunasekaran Selvarasu — Senior Fullstack Developer & AWS Certified Cloud Practitioner**.
 
 Engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Pre-rendered as static HTML (`output: 'export'`) for sub-50ms edge delivery via Cloudflare Pages and Dockerized Nginx containers, validated with a full Playwright E2E and visual testing suite.
 
@@ -14,7 +14,6 @@ Engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tai
 | **Language** | [TypeScript](https://www.typescriptlang.org/) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) + PostCSS (`@tailwindcss/postcss`) |
 | **Animations** | [Framer Motion](https://www.framer.com/motion/) (`LazyMotion` / `domMax`) |
-| **Blog & Markdown** | [Marked](https://marked.js.org/) with server-side frontmatter parsing |
 | **Icons** | [Lucide React](https://lucide.dev/) |
 | **Fonts** | `next/font/google` (*Plus Jakarta Sans* & *Inter* with zero layout shift) |
 | **Linter** | [Oxlint](https://oxc.rs/) (high-speed linting) |
@@ -30,20 +29,13 @@ Engineered with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tai
 - **Adaptive Glassmorphic Header**: IntersectionObserver scroll-spy with active navigation pills, smooth hash scrolling across routes, and animated mobile drawer menu.
 - **Hero Metrics**: Quick stats (5+ years experience, 15+ projects, AWS Cloud Practitioner) with spring interaction CTAs and responsive picture avatar.
 - **Bento Grid Skills**: Categorized technical competencies across React/Next.js ecosystem, backend microservices, SQL/NoSQL databases, and AWS cloud infrastructure.
-- **Career Timeline**: Interactive expandable experience accordion highlighting architectural achievements at Doodleblue Innovations, W2S Solutions, Genxlead, and Touchmark DesOps.
+- **Career Timeline**: Interactive expandable experience accordion highlighting architectural achievements at Sirasoft Consultancy, Doodleblue Innovations, W2S Solutions, Genxlead, and Touchmark DesOps.
 - **Filterable Projects**: Category filters (*Fullstack / SaaS*, *E-Commerce*, *Dashboards*, *React.js*, *Next.js*, *Laravel*) with Framer Motion layout transitions.
 - **Actionable Inquiries**: Copy-to-clipboard email card with visual feedback, direct WhatsApp chat links, and dynamic EmailJS contact form guarded with reCAPTCHA.
 
-### 2. Architectural Engineering Blog
-- **Static Site Generation (SSG)**: Markdown articles dynamically parsed at build time via Node.js file system APIs into pre-rendered static HTML routes.
-- **Interactive Directory**: Real-time keyword search across titles and tags, category filter pills, and featured post spotlights.
-- **Reading Progress Bar**: Fixed progress indicator tracking real-time scroll depth across the article.
-- **Table of Contents (Scroll Spy)**: Auto-extracted H2 headings with anchor navigation and active section tracking.
-- **Adjacent Pagination & Sharing**: "Previous Post" / "Next Post" cards, direct LinkedIn/Twitter share links, and instant link copying.
-
-### 3. SEO & Web Vitals Architecture
+### 2. SEO & Web Vitals Architecture
 - **Zero Cumulative Layout Shift (CLS: 0.000)**: Native `next/font/google` self-hosting prevents font swap shifts.
-- **Rich Structured Data (JSON-LD)**: Schemas for `WebSite`, `Person`, `ProfilePage`, `ItemList`, and `TechArticle`.
+- **Rich Structured Data (JSON-LD)**: Schemas for `WebSite`, `Person`, `ProfilePage`, and `ItemList`.
 - **Automated Metadata**: Per-page Open Graph and Twitter Card tags, canonical URLs, dynamic [`sitemap.xml`](file:///d:/Projects/portfolio_guna/src/app/sitemap.ts), [`robots.txt`](file:///d:/Projects/portfolio_guna/src/app/robots.ts), and branded 404 error page.
 
 ---
@@ -55,8 +47,6 @@ portfolio_guna/
 ├── .github/
 │   └── workflows/ci.yml       # GitHub Actions CI workflow (lint, build, sitemap check)
 ├── e2e/                       # Playwright Test Suite
-│   ├── blog.spec.ts           # Blog directory listing & search tests
-│   ├── blog-post.spec.ts      # Reading progress, TOC scroll spy, share buttons
 │   ├── home.spec.ts           # Hero, skills, experience accordion, contact form
 │   ├── navigation.spec.ts     # Header styling, logo scroll, mobile drawer
 │   ├── performance.spec.ts    # Core Web Vitals (FCP, LCP, CLS, TTFB) & bundle budgets
@@ -66,14 +56,6 @@ portfolio_guna/
 ├── public/                    # Static assets, avatar pictures, resume PDF
 ├── src/
 │   ├── app/                   # Next.js 16 App Router
-│   │   ├── blog/
-│   │   │   ├── [slug]/        # Dynamic SSG blog post page & reading components
-│   │   │   │   ├── ReadingProgress.tsx
-│   │   │   │   ├── ShareButtons.tsx
-│   │   │   │   ├── TableOfContents.tsx
-│   │   │   │   └── page.tsx
-│   │   │   ├── BlogListClient.tsx
-│   │   │   └── page.tsx
 │   │   ├── layout.tsx         # Root layout with fonts, JSON-LD, global SEO
 │   │   ├── not-found.tsx      # Branded 404 page
 │   │   ├── page.tsx           # Home page server entry
@@ -89,9 +71,6 @@ portfolio_guna/
 │   │   ├── Hero.tsx           # Hero section & stats
 │   │   ├── Projects.tsx       # Filterable projects grid
 │   │   └── Skills.tsx         # Bento grid skills
-│   ├── content/blog/          # Markdown engineering articles
-│   ├── lib/
-│   │   └── blog.ts            # Server-side markdown & frontmatter parser
 │   └── index.css              # Tailwind CSS v4 styling & theme configuration
 ├── Dockerfile                 # Multi-stage production build (Node 22 + Nginx Alpine)
 ├── docker-compose.yml         # Container orchestration (port 8080)

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Home } from 'lucide-react';
+import { Home } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
@@ -19,7 +19,7 @@ export default function NotFound() {
               Page Not Found
             </h1>
             <p className="text-zinc-400 text-sm leading-relaxed">
-              The page or article you are looking for doesn't exist, has been moved, or the link may be broken.
+              The page you are looking for doesn't exist, has been moved, or the link may be broken.
             </p>
           </div>
 
@@ -30,14 +30,6 @@ export default function NotFound() {
             >
               <Home className="w-4 h-4" />
               <span>Back Home</span>
-            </Link>
-
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800 font-medium text-sm transition-colors"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Read Blog</span>
             </Link>
           </div>
         </div>
