@@ -12,7 +12,7 @@ export interface Project {
   repo?: string;
   /** Live site. Leave out when the project is internal. */
   url?: string;
-  /** Screenshot of the live site, 800x500, in public/projects. */
+  /** Screenshot of the site, live or run locally, 800x500, in public/projects. */
   image?: string;
 }
 
@@ -109,6 +109,7 @@ export const projects: Project[] = [
     description: 'Production food ordering platform for a corporate canteen with dynamic ordering, cart management, and inventory tracking.',
     architecture: 'Fullstack architecture featuring a Node.js and Express backend, relational MySQL database, and responsive frontend UI.',
     tags: ['Node.js', 'Express.js', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
+    image: '/projects/zova.webp',
   },
   {
     title: 'HireMe Recruitment Platform',
