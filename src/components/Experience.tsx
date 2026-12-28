@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, Calendar, ChevronDown, ChevronUp, ExternalLink, MapPin } from 'lucide-react';
+import { Calendar, ChevronDown, ChevronUp, ExternalLink, GraduationCap, MapPin } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 interface Position {
   role: string;
@@ -91,55 +92,50 @@ export default function Experience() {
     }
   ];
 
+  const education = [
+    {
+      degree: 'Master of Computer Applications (MCA)',
+      institution: 'E.G.S. Pillay Engineering College (Autonomous)',
+      result: 'CGPA 8.95 out of 10, First Class with Distinction'
+    },
+    {
+      degree: 'Bachelor of Computer Applications (BCA)',
+      institution: 'E.G.S. Pillay Arts and Science College',
+      result: '79.5%, First Class'
+    }
+  ];
+
   const toggleAccordion = (index: number) => {
     setExpandedIndex(expandedIndex === index ? null : index);
   };
 
   return (
-    <section id="experience" className="relative py-24 bg-zinc-950/60 overflow-hidden scroll-mt-20" aria-label="Work Experience and Career History">
-      {/* Top Faded Divider */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800/80 to-transparent" aria-hidden="true" />
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <div className="absolute bottom-0 right-10 w-[500px] h-[300px] rounded-full bg-indigo-500/5 glow-blur" />
-      </div>
-
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Professional Journey & Experience
-          </h2>
-          <p className="text-zinc-300 text-base sm:text-lg">
-            5+ years of delivering end-to-end fullstack platforms, designing scalable Node.js/Express APIs, modeling databases, and orchestrating cloud systems.
-          </p>
-        </div>
+    <section id="experience" className="scroll-mt-20 py-20 lg:py-28" aria-label="Work Experience and Career History">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <SectionHeading label="Experience" title="Where I've" accent="worked">
+          Five roles since August 2020, all in Chennai.
+        </SectionHeading>
 
         {/* Vertical Timeline */}
-        <div className="relative border-l-2 border-zinc-800 ml-4 md:ml-6 pl-8 md:pl-10 space-y-12">
+        <div className="mx-auto max-w-4xl space-y-8 border-l-2 border-line pl-8 md:pl-10">
           {experiences.map((exp, index) => {
             const isExpanded = expandedIndex === index;
             const contentId = `exp-content-${index}`;
             const headerId = `exp-header-${index}`;
 
             return (
-              <div key={index} className="relative group">
-                {/* Timeline Dot */}
+              <div key={index} data-reveal="up" className="relative">
+                {/* Timeline Marker, centred on the line */}
                 <div
-                  className={`absolute -left-[44px] md:-left-[52px] top-1.5 w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${isExpanded
-                    ? 'bg-indigo-500 border-indigo-400 shadow-lg shadow-indigo-500/50 scale-110'
-                    : 'bg-zinc-900 border-zinc-700 group-hover:border-zinc-500'
+                  className={`${index === 0 ? 'ping isolate' : ''} absolute -left-[45px] md:-left-[53px] top-5 h-6 w-6 rounded-full border-2 transition-colors duration-300 ${isExpanded
+                    ? 'brand-gradient border-transparent'
+                    : 'bg-card border-line'
                     }`}
                   aria-hidden="true"
-                >
-                  <Briefcase className={`w-3.5 h-3.5 ${isExpanded ? 'text-white' : 'text-zinc-400'}`} />
-                </div>
+                />
 
                 {/* Experience Card */}
-                <div
-                  className={`glass-card rounded-2xl border transition-all duration-300 overflow-hidden ${isExpanded
-                    ? 'border-indigo-500/30 bg-zinc-900/60 shadow-xl shadow-indigo-500/5'
-                    : 'border-zinc-800/40 hover:border-zinc-700/60 hover:bg-zinc-900/20'
-                    }`}
-                >
+                <div className="surface">
                   {/* Header Row (Accessible Toggle) */}
                   <button
                     id={headerId}
@@ -147,30 +143,24 @@ export default function Experience() {
                     onClick={() => toggleAccordion(index)}
                     aria-expanded={isExpanded}
                     aria-controls={contentId}
-                    className="w-full text-left p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+                    className="relative flex w-full cursor-pointer flex-col gap-4 rounded-[1.25rem] p-6 text-left md:flex-row md:items-center md:justify-between"
                   >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">
-                          {exp.role}
-                        </h3>
-                      </div>
-                      <p className="text-sm font-semibold text-indigo-400">
-                        {exp.company}
-                      </p>
+                    <div className="space-y-1 pr-10 md:pr-0">
+                      <h3 className="text-xl font-bold text-ink">{exp.role}</h3>
+                      <p className="font-medium text-link">{exp.company}</p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs font-semibold text-zinc-400">
-                      <span className="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1.5 rounded-full border border-zinc-800 shrink-0">
-                        <Calendar className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+                    <div className="flex flex-col gap-2 text-sm text-ink-soft sm:flex-row sm:items-center sm:gap-4">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {exp.period}
                       </span>
-                      <span className="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1.5 rounded-full border border-zinc-800 shrink-0">
-                        <MapPin className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {exp.location}
                       </span>
-                      <span className="self-end md:self-auto p-1 text-zinc-400 group-hover:text-white bg-zinc-900/40 rounded-full border border-zinc-800">
-                        {isExpanded ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-well text-ink-soft max-md:absolute max-md:top-6 max-md:right-6">
+                        {isExpanded ? <ChevronUp className="h-4 w-4" aria-hidden="true" /> : <ChevronDown className="h-4 w-4" aria-hidden="true" />}
                       </span>
                     </div>
                   </button>
@@ -187,16 +177,15 @@ export default function Experience() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25, ease: 'easeInOut' }}
                       >
-                        <div className="relative px-6 pb-6 pt-2 space-y-4">
-                          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" aria-hidden="true" />
-                          <p className="text-sm text-zinc-300 leading-relaxed italic">
+                        <div className="space-y-4 px-6 pb-6">
+                          <p className="leading-relaxed text-ink">
                             {exp.summary}
                           </p>
 
                           <ul className="space-y-2.5">
                             {exp.bullets.map((bullet, bIndex) => (
-                              <li key={bIndex} className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0 mt-2" aria-hidden="true" />
+                              <li key={bIndex} className="flex items-start gap-2.5 leading-relaxed text-ink-soft">
+                                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-link" aria-hidden="true" />
                                 <span>{bullet}</span>
                               </li>
                             ))}
@@ -207,28 +196,21 @@ export default function Experience() {
                               href={exp.product.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+                              className="inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
                               aria-label={`Visit ${exp.product.name} (opens in new tab)`}
                             >
                               <span>Visit {exp.product.name}</span>
-                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                           )}
 
-                          {/* Tech Stack Badges */}
-                          <div className="relative pt-4">
-                            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" aria-hidden="true" />
-                            <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-2">Technologies Used</span>
-                            <div className="flex flex-wrap gap-2">
-                              {exp.tech.map((t, tIndex) => (
-                                <span
-                                  key={tIndex}
-                                  className="text-xs font-semibold px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-200"
-                                >
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
+                          {/* Tech Stack */}
+                          <div className="flex flex-wrap gap-2 pt-2">
+                            {exp.tech.map((t, tIndex) => (
+                              <span key={tIndex} className="chip text-ink">
+                                {t}
+                              </span>
+                            ))}
                           </div>
                         </div>
                       </motion.div>
@@ -238,6 +220,21 @@ export default function Experience() {
               </div>
             );
           })}
+        </div>
+
+        {/* Education */}
+        <h3 className="mt-16 mb-6 text-center text-3xl font-black text-ink">Education</h3>
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+          {education.map((edu) => (
+            <div key={edu.degree} data-reveal="up" className="surface group p-6">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl brand-gradient text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h4 className="mt-5 text-lg font-bold text-ink">{edu.degree}</h4>
+              <p className="mt-1 text-ink-soft">{edu.institution}</p>
+              <p className="mt-3 font-medium text-ink">{edu.result}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

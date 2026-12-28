@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { LazyMotion, domMax } from 'framer-motion';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import Skills from '../components/Skills';
+import Services from '../components/Services';
 import Experience from '../components/Experience';
 import Projects from '../components/Projects';
-import Education from '../components/Education';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
@@ -15,7 +15,7 @@ export default function HomeClient() {
   const [activeSection, setActiveSection] = useState('about');
 
   useEffect(() => {
-    const sections = ['about', 'skills', 'experience', 'projects', 'cloud', 'contact'];
+    const sections = ['about', 'skills', 'cloud', 'experience', 'projects', 'contact'];
 
     const observerOptions = {
       root: null,
@@ -61,18 +61,19 @@ export default function HomeClient() {
   }, []);
 
   return (
-    <LazyMotion features={domMax} strict>
-      <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <LazyMotion features={domAnimation} strict>
+      <div className="flex min-h-screen flex-col">
         {/* Floating Header */}
         <Header activeSection={activeSection} />
 
         {/* Main Content Sections */}
-        <main className="flex-1">
+        {/* Clips blocks that wait off to the side before they slide in */}
+        <main className="flex-1 overflow-x-clip">
           <Hero />
           <Skills />
+          <Services />
           <Experience />
           <Projects />
-          <Education />
           <Contact />
         </main>
 

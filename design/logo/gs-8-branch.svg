@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Branch GS</title>
+  <path d="M91 72 H76 A44 44 0 0 0 32 116 V140 A44 44 0 0 0 76 184 H84 A44 44 0 0 0 128 140 V128 H188 A28 28 0 0 1 188 184 H175" fill="none" stroke="#000" stroke-width="18"/><path d="M197 72 H184 A28 28 0 0 0 184 128" fill="none" stroke="#000" stroke-width="18"/><circle cx="106" cy="72" r="15" fill="none" stroke="#000" stroke-width="16"/><circle cx="212" cy="72" r="15" fill="none" stroke="#000" stroke-width="16"/><circle cx="160" cy="184" r="15" fill="none" stroke="#000" stroke-width="16"/>
+</svg>

@@ -4,6 +4,7 @@ import { useState, useRef, lazy, Suspense } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin, Linkedin, Github, Send, Copy, Check, MessageCircle, ExternalLink, ShieldCheck } from 'lucide-react';
 import type ReCAPTCHAType from 'react-google-recaptcha';
+import SectionHeading from './SectionHeading';
 
 // Lazy load ReCAPTCHA component only on interaction
 const LazyReCAPTCHA = lazy(() => import('react-google-recaptcha'));
@@ -93,151 +94,111 @@ export default function Contact() {
     }
   };
 
+  const fieldClass = 'field';
+
   return (
-    <section id="contact" className="relative py-24 bg-zinc-950 overflow-hidden scroll-mt-20" aria-label="Contact and Inquiries">
-      {/* Top Faded Divider */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800/80 to-transparent" aria-hidden="true" />
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-indigo-500/5 glow-blur" />
-      </div>
+    <section id="contact" className="scroll-mt-20 py-20 lg:py-28" aria-label="Contact and Inquiries">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <SectionHeading label="Contact" title="Let's work" accent="together">
+          Tell me about your web application, API or cloud project.
+        </SectionHeading>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Get In Touch
-          </h2>
-          <p className="text-zinc-300 text-base sm:text-lg">
-            Let's collaborate on fullstack web applications, scalable backend APIs, SSR platforms, or cloud infrastructure setups.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
-          {/* Left Column: Direct info (Span 5) */}
-          <div className="lg:col-span-5 space-y-6">
-            <h3 className="text-xl font-bold text-white tracking-tight mb-4">
-              Contact Information
-            </h3>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Column: Direct info (5 of 12) */}
+          <div data-reveal="left" className="space-y-6 lg:col-span-5">
+            <h3 className="text-xl font-bold text-ink">Contact details</h3>
 
             {/* Copyable Email Card */}
-            <div
+            <button
+              type="button"
               onClick={copyEmail}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(); } }}
-              className="glass-card p-5 rounded-2xl border border-zinc-800/40 hover:border-indigo-500/30 hover:bg-zinc-900/10 cursor-pointer flex items-center justify-between group transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50"
               aria-label="Click to copy email address sguna0100@gmail.com"
+              className="surface group flex w-full cursor-pointer items-center gap-4 p-5 text-left transition-colors hover:border-link"
             >
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl group-hover:bg-indigo-500/20 transition-colors">
-                  <Mail className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">Email Address</span>
-                  <span className="text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors">
-                    sguna0100@gmail.com
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                className={`p-2 rounded-lg border border-zinc-800 text-zinc-400 group-hover:text-white transition-all duration-300 shrink-0 ${copied ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-zinc-900/60'}`}
-                aria-label="Copy email address"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-400 animate-scale-up" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
-              </button>
-            </div>
-
-            {/* Location Card */}
-            <div className="glass-card p-5 rounded-2xl border border-zinc-800/40 flex items-center gap-4">
-              <div className="p-3 bg-cyan-500/10 text-cyan-400 rounded-xl">
-                <MapPin className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <span className="text-[10px] uppercase font-bold text-zinc-400 block">Location</span>
-                <span className="text-sm font-semibold text-zinc-200">
-                  Chennai, Tamil Nadu, India
-                </span>
-              </div>
-            </div>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl brand-gradient text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm text-ink-soft">Email</span>
+                <span className="block truncate font-bold text-ink">sguna0100@gmail.com</span>
+              </span>
+              <span className="shrink-0 text-ink-soft" aria-hidden="true">
+                {copied
+                  ? <Check data-testid="email-copied" className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  : <Copy className="h-4 w-4" aria-hidden="true" />}
+              </span>
+            </button>
 
             {/* WhatsApp Card */}
             <a
               href="https://wa.me/918973221644?text=Hi%20Gunasekaran,%20I'd%20love%20to%20connect!"
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card p-5 rounded-2xl border border-zinc-800/40 hover:border-emerald-500/35 hover:bg-zinc-900/10 cursor-pointer flex items-center justify-between group transition-all duration-300"
+              className="surface group flex items-center gap-4 p-5 transition-colors hover:border-link"
               aria-label="Chat with Gunasekaran on WhatsApp (opens in new tab)"
             >
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl group-hover:bg-emerald-500/20 transition-colors">
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 block">WhatsApp Chat</span>
-                  <span className="text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors">
-                    +91 89732 21644
-                  </span>
-                </div>
-              </div>
-              <span
-                className="p-2 rounded-lg border border-zinc-800 text-zinc-400 group-hover:text-emerald-400 bg-zinc-900/60 transition-all duration-300 shrink-0"
-                aria-hidden="true"
-              >
-                <ExternalLink className="w-4 h-4" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl brand-gradient text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm text-ink-soft">WhatsApp</span>
+                <span className="block font-bold text-ink">+91 89732 21644</span>
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
             </a>
 
-            {/* Social Links Grid */}
+            {/* Location Card */}
+            <div className="surface flex items-center gap-4 p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl brand-gradient text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <span className="block text-sm text-ink-soft">Location</span>
+                <span className="block font-bold text-ink">Chennai, Tamil Nadu, India</span>
+              </div>
+            </div>
+
+            {/* Social Links */}
             <div className="grid grid-cols-2 gap-4">
               <a
                 href="https://linkedin.com/in/gunasekaran-selvarasu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-card p-5 rounded-2xl border border-zinc-800/40 hover:border-zinc-700/60 hover:bg-zinc-900/10 flex flex-col justify-between h-28 group transition-all duration-300"
+                className="btn btn-secondary w-full text-ink"
                 aria-label="View Gunasekaran's LinkedIn Profile (opens in new tab)"
               >
-                <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-xl self-start">
-                  <Linkedin className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-bold text-zinc-300 group-hover:text-white transition-colors">
-                  LinkedIn Profile
-                </span>
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
+                <span>LinkedIn</span>
               </a>
 
               <a
                 href="https://github.com/gunasekaran-selvarasu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-card p-5 rounded-2xl border border-zinc-800/40 hover:border-zinc-700/60 hover:bg-zinc-900/10 flex flex-col justify-between h-28 group transition-all duration-300"
+                className="btn btn-secondary w-full text-ink"
                 aria-label="View Gunasekaran's GitHub Profile (opens in new tab)"
               >
-                <div className="p-2.5 bg-zinc-900/60 text-zinc-300 rounded-xl self-start border border-zinc-800">
-                  <Github className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-bold text-zinc-300 group-hover:text-white transition-colors">
-                  GitHub Profile
-                </span>
+                <Github className="h-5 w-5" aria-hidden="true" />
+                <span>GitHub</span>
               </a>
             </div>
           </div>
 
-          {/* Right Column: Contact form (Span 7) */}
-          <div className="lg:col-span-7">
-            <div className="glass-card p-8 rounded-3xl border border-zinc-800/40">
-              <h3 className="text-xl font-bold text-white tracking-tight mb-6">
-                Send a Message
-              </h3>
+          {/* Right Column: Contact form (7 of 12) */}
+          <div data-reveal="right" className="lg:col-span-7">
+            <div className="surface p-6 sm:p-8">
+              <h3 className="mb-6 text-xl font-bold text-ink">Send a message</h3>
 
-              <form 
-                onSubmit={handleSubmit} 
+              <form
+                onSubmit={handleSubmit}
                 className="space-y-5"
                 onFocusCapture={activateFormInteraction}
                 onClick={activateFormInteraction}
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-xs font-bold text-zinc-300 uppercase tracking-wide">
-                      Full Name <span className="text-rose-400" aria-hidden="true">*</span>
+                    <label htmlFor="name" className="block text-sm font-medium text-ink">
+                      Full name <span className="text-rose-600" aria-hidden="true">*</span>
                     </label>
                     <input
                       type="text"
@@ -250,13 +211,13 @@ export default function Contact() {
                       onFocus={activateFormInteraction}
                       onChange={handleInputChange}
                       placeholder="John Doe"
-                      className="w-full bg-zinc-900/50 border border-zinc-800 focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/50 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition-all duration-300"
+                      className={fieldClass}
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="email" className="text-xs font-bold text-zinc-300 uppercase tracking-wide">
-                      Email Address <span className="text-rose-400" aria-hidden="true">*</span>
+                    <label htmlFor="email" className="block text-sm font-medium text-ink">
+                      Email address <span className="text-rose-600" aria-hidden="true">*</span>
                     </label>
                     <input
                       type="email"
@@ -269,14 +230,14 @@ export default function Contact() {
                       onFocus={activateFormInteraction}
                       onChange={handleInputChange}
                       placeholder="john@example.com"
-                      className="w-full bg-zinc-900/50 border border-zinc-800 focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/50 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition-all duration-300"
+                      className={fieldClass}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-xs font-bold text-zinc-300 uppercase tracking-wide">
-                    Message <span className="text-rose-400" aria-hidden="true">*</span>
+                  <label htmlFor="message" className="block text-sm font-medium text-ink">
+                    Message <span className="text-rose-600" aria-hidden="true">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -288,17 +249,17 @@ export default function Contact() {
                     onFocus={activateFormInteraction}
                     onChange={handleInputChange}
                     placeholder="Describe your project, timeline, and requirements..."
-                    className="w-full bg-zinc-900/50 border border-zinc-800 focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/50 rounded-xl px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition-all duration-300 resize-none"
+                    className={`${fieldClass} resize-none`}
                   />
                 </div>
 
                 {/* Google reCAPTCHA: On-Demand Lazy Interaction */}
                 {isRecaptchaConfigured && (
-                  <div className="flex justify-center sm:justify-start pt-2 min-h-[78px]">
+                  <div className="flex min-h-[78px] justify-center pt-2 sm:justify-start">
                     {showRecaptcha ? (
                       <Suspense
                         fallback={
-                          <div className="h-[78px] w-[304px] bg-zinc-900/60 border border-zinc-800/80 rounded-xl flex items-center justify-center text-xs text-zinc-400 animate-pulse">
+                          <div className="flex h-[78px] w-[304px] items-center justify-center rounded-xl border border-line bg-well text-sm text-ink-soft animate-pulse">
                             Loading verification...
                           </div>
                         }
@@ -313,27 +274,23 @@ export default function Contact() {
                               'Google reCAPTCHA failed to load. Please ensure your domain is whitelisted in Google reCAPTCHA console (https://www.google.com/recaptcha/admin).'
                             );
                           }}
-                          theme="dark"
+                          theme={document.documentElement.classList.contains('dark') ? 'dark' : 'light'}
                         />
                       </Suspense>
                     ) : (
                       <button
                         type="button"
                         onClick={activateFormInteraction}
-                        className="h-[78px] w-full max-w-[304px] bg-zinc-900/60 hover:bg-zinc-900/90 border border-zinc-800 hover:border-indigo-500/40 rounded-xl px-4 py-3 flex items-center gap-3 transition-all duration-300 text-left group cursor-pointer"
+                        className="group flex h-[78px] w-full max-w-[304px] cursor-pointer items-center gap-3 rounded-xl border border-line bg-well px-4 py-3 text-left transition-colors hover:border-link"
                         aria-label="Click to activate reCAPTCHA security verification"
                       >
-                        <div className="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg group-hover:bg-indigo-500/20 transition-colors">
-                          <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <span className="text-xs font-semibold text-zinc-200 block group-hover:text-white transition-colors">
-                            Security Verification
-                          </span>
-                          <span className="text-[11px] text-zinc-400 block">
-                            Click to load reCAPTCHA
-                          </span>
-                        </div>
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg brand-gradient text-white">
+                          <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold text-ink">Security verification</span>
+                          <span className="block text-sm text-ink-soft">Click to load reCAPTCHA</span>
+                        </span>
                       </button>
                     )}
                   </div>
@@ -343,35 +300,34 @@ export default function Contact() {
                   type="submit"
                   disabled={formState !== 'idle' || (isRecaptchaConfigured && !recaptchaToken)}
                   aria-label="Send contact form message"
-                  className={`w-full flex items-center justify-center gap-2 py-4 rounded-xl text-sm font-bold tracking-wide shadow-md active:scale-[0.98] transition-all duration-300 cursor-pointer ${formState === 'success'
-                    ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-500/10'
-                    : formState === 'error'
-                      ? 'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/10'
-                      : 'bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white shadow-indigo-500/10 hover:shadow-indigo-500/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-indigo-500 disabled:hover:to-cyan-500'
-                    }`}
+                  className={
+                    formState === 'success'
+                      ? 'btn w-full bg-emerald-700 text-white'
+                      : formState === 'error'
+                        ? 'btn w-full bg-rose-700 text-white'
+                        : 'btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60'
+                  }
                 >
                   {formState === 'idle' && (
                     <>
-                      <span>Send Message</span>
-                      <Send className="w-4 h-4" aria-hidden="true" />
+                      <span>Send message</span>
+                      <Send className="h-4 w-4" aria-hidden="true" />
                     </>
                   )}
                   {formState === 'sending' && (
                     <>
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />
-                      <span>Sending...</span>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
+                      <span>Sending…</span>
                     </>
                   )}
                   {formState === 'success' && (
                     <>
-                      <Check className="w-4 h-4 text-white" aria-hidden="true" />
-                      <span>Message Sent Successfully!</span>
+                      <Check className="h-4 w-4 text-white" aria-hidden="true" />
+                      <span>Message sent</span>
                     </>
                   )}
                   {formState === 'error' && (
-                    <>
-                      <span>Failed to Send Message</span>
-                    </>
+                    <span>Message not sent</span>
                   )}
                 </button>
               </form>
@@ -384,9 +340,9 @@ export default function Contact() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="mt-4 p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs text-center rounded-xl font-medium"
+                    className="mt-4 rounded-xl border border-emerald-600 bg-well p-3 text-center text-sm text-ink"
                   >
-                    Thank you! I will get back to you as soon as possible.
+                    Thank you. I will reply as soon as I can.
                   </motion.div>
                 )}
                 {formState === 'error' && (
@@ -396,9 +352,9 @@ export default function Contact() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="mt-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs text-center rounded-xl font-medium"
+                    className="mt-4 rounded-xl border border-rose-600 bg-well p-3 text-center text-sm text-ink"
                   >
-                    Failed to send email. Please check your internet connection or configurations.
+                    Your message was not sent. Check your connection and try again, or email me at sguna0100@gmail.com.
                   </motion.div>
                 )}
               </AnimatePresence>

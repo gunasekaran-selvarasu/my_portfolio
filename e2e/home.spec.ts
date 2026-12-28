@@ -5,26 +5,28 @@ test.describe('Homepage Functionality & Interactions', () => {
     await page.goto('/');
   });
 
-  test('Hero section renders complete branding, avatar, and metrics', async ({ page }) => {
+  test('Hero section renders name, role, credentials and avatar', async ({ page }) => {
     // Check main headline
     const heading = page.locator('h1');
     await expect(heading).toBeVisible();
     await expect(heading).toContainText('Senior Fullstack Developer');
 
-    // Check Metrics (exact match inside #about)
+    await expect(heading).toContainText('Gunasekaran Selvarasu');
+
+    // Check credentials inside #about
     const heroSection = page.locator('#about');
-    await expect(heroSection.getByText('5+ Years', { exact: true })).toBeVisible();
-    await expect(heroSection.getByText('15+ Projects', { exact: true })).toBeVisible();
-    await expect(heroSection.getByText('Cloud Practitioner', { exact: true })).toBeVisible();
+    for (const [value, label] of [['5+', 'years'], ['16+', 'projects'], ['AWS', 'certified']]) {
+      await expect(heroSection.locator('dl > div', { hasText: label })).toContainText(value);
+    }
 
     // Check Avatar Profile Image
-    const profileImg = page.locator('img[src="/profile/gunasekaran_selvarasu.webp"]');
+    const profileImg = page.getByRole('img', { name: 'Gunasekaran Selvarasu' });
     await expect(profileImg).toBeVisible();
   });
 
   test('Hero CTA buttons scroll to proper page anchors', async ({ page }) => {
-    // Click View Featured Work
-    const viewWorkBtn = page.getByRole('button', { name: /View Featured Work/i });
+    // Click See all projects
+    const viewWorkBtn = page.getByRole('button', { name: 'See all projects' });
     await expect(viewWorkBtn).toBeVisible();
     await viewWorkBtn.click();
     await page.waitForTimeout(1000);
@@ -33,7 +35,7 @@ test.describe('Homepage Functionality & Interactions', () => {
     await expect(projectsSection).toBeInViewport();
 
     // Click Get in Touch
-    const contactBtn = page.getByRole('button', { name: /Get in Touch with Gunasekaran/i });
+    const contactBtn = page.locator('#about').getByRole('button', { name: 'Get in touch' });
     await expect(contactBtn).toBeVisible();
     await contactBtn.click();
     await page.waitForTimeout(1000);
@@ -74,32 +76,52 @@ test.describe('Homepage Functionality & Interactions', () => {
     }
   });
 
-  test('Projects section filters projects dynamically by category', async ({ page }) => {
-    const projectsSection = page.locator('#projects');
-    await expect(projectsSection).toBeVisible();
+  test('Project tabs filter the cards by type', async ({ page }) => {
+    const section = page.locator('#projects');
+    const titles = section.getByRole('heading', { level: 3 });
+    const tab = (name: RegExp) => section.getByRole('tab', { name });
 
-    // Current product is listed, links to its site, and has no source link
-    await expect(projectsSection.getByRole('heading', { name: 'FSqlStudio (FSQL)' })).toBeVisible();
-    await expect(projectsSection.getByRole('link', { name: /live demo of FSqlStudio/i })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
-    await expect(projectsSection.getByRole('link', { name: /source code repository for FSqlStudio/i })).toHaveCount(0);
+    // Six cards first, the rest on request
+    await expect(tab(/^All/)).toHaveAttribute('aria-selected', 'true');
+    await expect(titles).toHaveCount(6);
+    await section.getByRole('button', { name: 'Show all 16 projects' }).click();
+    await expect(titles).toHaveCount(16);
 
-    // Initially all projects are shown
-    await expect(projectsSection.getByText('Asian School of Business (ASB)')).toBeVisible();
+    // Current product links to its site and has no source link
+    await expect(section.getByRole('link', { name: /Visit site: FSqlStudio/ })).toHaveAttribute('href', 'https://fsql.sirasoft.tech/');
+    await expect(section.getByRole('link', { name: /Source code: FSqlStudio/ })).toHaveCount(0);
 
-    // Filter by E-Commerce button
-    const ecommerceBtn = projectsSection.getByRole('button', { name: 'E-Commerce', exact: true });
-    await ecommerceBtn.click();
-    await page.waitForTimeout(300);
+    // Each tab shows as many cards as its number says
+    for (const [name, count] of [[/SaaS/, 3], [/E-Commerce/, 4], [/Dashboards/, 3], [/Websites/, 6]] as const) {
+      await tab(name).click();
+      await expect(tab(name)).toHaveAttribute('aria-selected', 'true');
+      await expect(tab(name)).toContainText(String(count));
+      await expect(titles).toHaveCount(count);
+    }
+  });
 
-    await expect(projectsSection.getByText('Sofa33 Customizer')).toBeVisible();
-    await expect(projectsSection.getByText('Asian School of Business (ASB)')).not.toBeVisible();
+  test('Project tabs work with the keyboard', async ({ page }) => {
+    const section = page.locator('#projects');
+    await section.getByRole('tab', { name: /^All/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(section.getByRole('tab', { name: /SaaS/ })).toBeFocused();
+    await expect(section.getByRole('tabpanel', { name: /SaaS/ })).toBeVisible();
+    await page.keyboard.press('End');
+    await expect(section.getByRole('tab', { name: /Websites/ })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(section.getByRole('tab', { name: /^All/ })).toHaveAttribute('aria-selected', 'true');
+  });
 
-    // Filter back to All
-    const allBtn = projectsSection.getByRole('button', { name: 'All', exact: true });
-    await allBtn.click();
-    await page.waitForTimeout(300);
+  test('Theme follows the system setting, then remembers the switch', async ({ page }) => {
+    const html = page.locator('html');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.reload();
+    await expect(html).toHaveClass(/\bdark\b/);
 
-    await expect(projectsSection.getByText('Asian School of Business (ASB)')).toBeVisible();
+    await page.getByRole('button', { name: 'Switch between light and dark theme' }).click();
+    await expect(html).not.toHaveClass(/\bdark\b/);
+    await page.reload();
+    await expect(html).not.toHaveClass(/\bdark\b/);
   });
 
   test('Contact section handles email copying and form input interactions', async ({ page, context }) => {
@@ -115,7 +137,7 @@ test.describe('Homepage Functionality & Interactions', () => {
     await copyEmailCard.click();
 
     // Verify copy state triggers checkmark feedback icon
-    await expect(copyEmailCard.locator('svg.text-emerald-400')).toBeVisible();
+    await expect(copyEmailCard.getByTestId('email-copied')).toBeVisible();
 
     // Test Form Inputs
     const nameInput = page.locator('#name');
@@ -135,5 +157,19 @@ test.describe('Homepage Functionality & Interactions', () => {
       await secButton.click();
       await expect(page.locator('.g-recaptcha, iframe[src*="recaptcha"], [class*="recaptcha"]')).toBeAttached();
     }
+  });
+
+  test('Back to top button does not cover the footer links', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    const button = page.locator('.back-to-top.is-shown');
+    await expect(button).toBeVisible();
+    const lastLink = page.locator('footer a').last();
+    await expect(async () => {
+      const link = (await lastLink.boundingBox())!;
+      const top = (await button.boundingBox())!;
+      const apart = link.y + link.height <= top.y || link.x + link.width <= top.x;
+      expect(apart).toBe(true);
+    }).toPass({ timeout: 5000 });
   });
 });
