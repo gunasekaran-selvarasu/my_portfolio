@@ -154,17 +154,17 @@ export default function Header({ activeSection }: HeaderProps) {
           : 'border-transparent'
           }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-6">
           <a
             href="/"
             onClick={handleLogoClick}
-            className="group flex items-center gap-3"
+            className="group flex items-center gap-2 sm:gap-3"
             aria-label="Gunasekaran Selvarasu Portfolio Homepage"
           >
             <LogoMark className="h-11 w-auto shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
-            <span className="leading-tight">
-              <span className="block text-lg font-black">Gunasekaran Selvarasu</span>
-              <span className="block text-sm text-ink-soft">Fullstack developer</span>
+            <span className="leading-tight whitespace-nowrap">
+              <span className="block text-lg font-black max-sm:text-[clamp(0.6875rem,9vw_-_1.1rem,1.125rem)]">Gunasekaran Selvarasu</span>
+              <span className="block text-sm text-ink-soft max-sm:text-[clamp(0.625rem,5vw_-_0.4rem,0.875rem)]">Fullstack developer</span>
             </span>
           </a>
 
@@ -185,7 +185,7 @@ export default function Header({ activeSection }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             <a
               href={resumeUrl}
