@@ -1,61 +1,474 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --color-dark-bg: #09090b; /* Zinc 950 */
-  --color-dark-card: #0f172a; /* Slate 900 */
-  --color-brand-cyan: #06b6d4; /* Cyan 500 */
-  --color-brand-indigo: #6366f1; /* Indigo 500 */
-  --color-brand-purple: #a855f7; /* Purple 500 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Accents are the logo's indigo, violet and blue (src/components/LogoMark.tsx uses --text-from, --text-via and --text-to).
+   Colour roles. Each one has a light and a dark value, so components never need dark: variants for colour. */
+:root {
+  color-scheme: light;
+  --page: #fafaff;
+  --card: #ffffff;
+  --well: #f1f3fb;
+  --line: #dfe3f0;
+  --ink: #111827;
+  --ink-soft: #4b5568;
+  --link: #4f46e5;
+  --glow-indigo: rgb(99 102 241 / 0.2);
+  --glow-blue: rgb(59 130 246 / 0.18);
+  --glow-violet: rgb(168 85 247 / 0.17);
+  --text-from: #4f46e5;
+  --text-via: #9333ea;
+  --text-to: #2563eb;
+  --shadow: 0 12px 32px -12px rgb(30 41 82 / 0.18);
 }
 
-/* Custom Global Animations & Utility Styles */
+.dark {
+  color-scheme: dark;
+  --page: #111726;
+  --card: #1b2335;
+  --well: #141b2b;
+  --line: #313c54;
+  --ink: #f5f7fb;
+  --ink-soft: #b4bdce;
+  --link: #a5b4fc;
+  --glow-indigo: rgb(99 102 241 / 0.2);
+  --glow-blue: rgb(59 130 246 / 0.14);
+  --glow-violet: rgb(168 85 247 / 0.2);
+  --text-from: #818cf8;
+  --text-via: #c084fc;
+  --text-to: #60a5fa;
+  --shadow: 0 12px 32px -12px rgb(0 0 0 / 0.55);
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --color-page: var(--page); /* page background */
+  --color-card: var(--card); /* cards */
+  --color-well: var(--well); /* inset areas: inputs, code, chips */
+  --color-line: var(--line); /* borders */
+  --color-ink: var(--ink); /* text */
+  --color-ink-soft: var(--ink-soft); /* secondary text */
+  --color-link: var(--link); /* links */
+}
+
 html {
+  background: var(--page);
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #030712; /* Slate-950 */
-}
-
-/* Premium Glassmorphism styling cards */
-.glass-card {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-card-hover:hover {
-  background: rgba(15, 23, 42, 0.65);
-  border-color: rgba(99, 102, 241, 0.25);
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15);
-  transform: translateY(-2px);
-}
-
-/* Custom Scrollbar for modern web experience */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #030712;
-}
-::-webkit-scrollbar-thumb {
-  background: #1f2937;
-  border-radius: 9999px;
-  border: 2px solid #030712;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #374151;
-}
-
-/* Glow effects */
-.glow-blur {
-  filter: blur(100px);
+/* Soft glow behind the whole page. Gradients, not blurred elements, so moving them stays cheap. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
+}
+.blob {
+  position: absolute;
+  width: 72rem;
+  height: 60rem;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+}
+.blob-indigo {
+  --blob: var(--glow-indigo);
+  left: calc(30% - 36rem);
+  top: calc(12% - 30rem);
+}
+.blob-violet {
+  --blob: var(--glow-violet);
+  left: calc(58% - 36rem);
+  top: calc(18% - 30rem);
+}
+.blob-blue {
+  --blob: var(--glow-blue);
+  left: calc(76% - 36rem);
+  top: calc(14% - 30rem);
+}
+.blob-low {
+  --blob: var(--glow-indigo);
+  left: calc(64% - 36rem);
+  top: calc(96% - 30rem);
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #6366f1, #a855f7, #3b82f6);
+}
+
+/* Trails the normal pointer, which stays visible */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(45deg, #6366f1, #a855f7, #3b82f6);
+}
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgb(99 102 241 / 0.6);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, scale 0.2s;
+}
+.back-to-top.is-shown {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  scale: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* White (or slate) card with a soft shadow */
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* Hero photo. Effects.tsx sets --tilt-x and --tilt-y (degrees) while the mouse is over it. */
+  .photo-disc {
+    background: linear-gradient(160deg, #c7d2fe, #e9d5ff 55%, #bfdbfe);
+  }
+  .dark .photo-disc {
+    background: linear-gradient(160deg, #3730a3, #6b21a8 55%, #1e40af);
+  }
+  .depth-mid {
+    translate: calc(var(--tilt-y, 0) * 1.2px) calc(var(--tilt-x, 0) * -1.2px);
+  }
+  .depth-front {
+    translate: calc(var(--tilt-y, 0) * 2.4px) calc(var(--tilt-x, 0) * -1.6px);
+  }
+  .head-only {
+    clip-path: inset(0 0 65% 0);
+  }
+
+  /* White text is readable across the whole gradient (4.5:1 or better) */
+  .brand-gradient {
+    background-image: linear-gradient(to right, #4f46e5, #9333ea, #2563eb);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.8rem 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    color: #fff;
+    background-image: linear-gradient(to right, #4f46e5, #9333ea, #2563eb);
+    box-shadow: 0 10px 24px -10px rgb(99 102 241 / 0.55);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-secondary {
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    color: var(--link);
+    border-color: var(--link);
+  }
+
+  .chip {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--well);
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .text-gradient {
+    color: transparent;
+    background-image: linear-gradient(to right, var(--text-from), var(--text-via), var(--text-to));
+    background-clip: text;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--well);
+    padding: 0.8rem 1rem;
+  }
+  .field::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  .role-glow {
+    filter: drop-shadow(0 0 10px rgb(99 102 241 / 0.3));
+  }
+
+  .caret {
+    margin-left: 0.15em;
+    width: 3px;
+    height: 1em;
+    background: var(--link);
+  }
+
+  /* Underline that grows from the left */
+  .nav-link {
+    position: relative;
+    padding-block: 0.25rem;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #6366f1, #a855f7, #3b82f6);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.3s;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    scale: 1 1;
+  }
+
+  /* Light that sweeps across on hover */
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.28), transparent 70%);
+    translate: -100% 0;
+  }
+
+  .skill-chip {
+    transition: scale 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .skill-chip:hover {
+    scale: 1.08;
+    color: #fff;
+    background: #4f46e5;
+  }
+}
+
+/* Everything that moves. Visitors who ask for reduced motion get none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .blob {
+    animation: blob 14s ease-in-out infinite;
+  }
+  .blob-violet {
+    animation-delay: -4s;
+  }
+  .blob-blue {
+    animation-delay: -8s;
+  }
+  .blob-low {
+    animation-delay: -11s;
+  }
+  .particle {
+    animation: drift 20s ease-in-out infinite;
+  }
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .orbit {
+    animation: spin 24s linear infinite;
+  }
+  .orbit > * {
+    animation: spin 24s linear infinite reverse; /* keeps the icons upright */
+  }
+  .morph {
+    animation: morph 9s ease-in-out infinite;
+  }
+  .photo-ring {
+    background-size: 200% 100%;
+    animation: gradient-shift 8s ease infinite;
+  }
+  .role-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  .caret {
+    animation: blink 1s step-end infinite;
+  }
+  .ping::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #6366f1;
+    z-index: -1;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @media (hover: hover) {
+    [data-tilt]:not([data-tilt='depth']):hover {
+      box-shadow: 0 28px 56px -20px rgb(79 70 229 / 0.35);
+    }
+  }
+  .shine:hover::after {
+    translate: 100% 0;
+    transition: translate 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* First screen: plain CSS, so it does not wait for scripts */
+  .enter {
+    animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards;
+  }
+  .enter-photo {
+    animation: enter-photo 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Scroll reveals use translate, card tilt uses transform, so the two never fight */
+  .motion [data-reveal] {
+    transition:
+      opacity 0.8s ease var(--d, 0s),
+      translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+      box-shadow 0.5s ease;
+  }
+  .motion [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 50px;
+  }
+  .motion [data-reveal='left']:not([data-shown]) {
+    translate: -50px 0;
+  }
+  .motion [data-reveal='right']:not([data-shown]) {
+    translate: 50px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes blob {
+  33% {
+    transform: translate(5rem, -4rem) scale(1.12);
+  }
+  66% {
+    transform: translate(-4rem, 3rem) scale(0.92);
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translate(18px, -46px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 32% 68% 66% 34% / 34% 32% 68% 66%;
+  }
+  33% {
+    border-radius: 60% 40% 72% 28% / 70% 44% 56% 30%;
+  }
+  66% {
+    border-radius: 42% 58% 34% 66% / 56% 66% 34% 44%;
+  }
+}
+@keyframes gradient-shift {
+  50% {
+    background-position: 100% 0;
+  }
+}
+@keyframes glow {
+  to {
+    filter: drop-shadow(0 0 16px rgb(99 102 241 / 0.65));
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes enter-photo {
+  from {
+    transform: scale(0.9);
+  }
 }

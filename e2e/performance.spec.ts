@@ -52,7 +52,7 @@ test.describe('Performance, Core Web Vitals & Asset Budgets', () => {
   });
 
   test('Initial network payload size stays within strict asset budget', async ({ page }) => {
-    let totalJsBytes = 0;
+    const scriptSizes: Promise<number>[] = [];
     const failedRequests: string[] = [];
 
     page.on('response', (res) => {
@@ -61,28 +61,28 @@ test.describe('Performance, Core Web Vitals & Asset Budgets', () => {
         failedRequests.push(`${res.status()} ${url}`);
       }
       if (url.endsWith('.js') || res.headers()['content-type']?.includes('javascript')) {
-        const size = Number(res.headers()['content-length'] || 0);
-        totalJsBytes += size;
+        // Bytes on the wire. The content-length header is missing on compressed responses.
+        scriptSizes.push(res.request().sizes().then((sizes) => sizes.responseBodySize));
       }
     });
 
     await page.goto('/', { waitUntil: 'networkidle' });
 
+    const totalJsBytes = (await Promise.all(scriptSizes)).reduce((sum, size) => sum + size, 0);
     console.log(`📦 Transferred JS size: ${(totalJsBytes / 1024).toFixed(1)} KB`);
 
     // Verify zero failed network requests (fonts, scripts, images)
     expect(failedRequests).toEqual([]);
 
     // Assert total JS transfer budget is under 350KB
-    if (totalJsBytes > 0) {
-      expect(totalJsBytes).toBeLessThan(350 * 1024);
-    }
+    expect(totalJsBytes).toBeGreaterThan(0);
+    expect(totalJsBytes).toBeLessThan(350 * 1024);
   });
 
   test('Hero LCP image is optimized with eager loading and high fetchpriority', async ({ page }) => {
     await page.goto('/');
 
-    const lcpImage = page.locator('img[src="/profile/gunasekaran_selvarasu.webp"]');
+    const lcpImage = page.getByRole('img', { name: 'Gunasekaran Selvarasu' });
     await expect(lcpImage).toBeVisible();
 
     // Check performance attributes

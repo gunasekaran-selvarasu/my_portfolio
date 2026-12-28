@@ -22,6 +22,17 @@ test.describe('Visual UI Regression Snapshots', () => {
     });
   });
 
+  test('Homepage dark theme matches design baseline', async ({ page, isMobile }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+
+    await expect(page).toHaveScreenshot(`homepage-dark-${isMobile ? 'mobile' : 'desktop'}.png`, {
+      maxDiffPixelRatio: 0.05,
+      animations: 'disabled',
+    });
+  });
+
   test('404 error page visual snapshot matches design baseline', async ({ page, isMobile }) => {
     await page.goto('/404.html', { waitUntil: 'networkidle' });
     await page.waitForTimeout(500);

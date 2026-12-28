@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Roboto } from 'next/font/google';
+import Effects from '../components/Effects';
 import '../index.css';
 
-const inter = Inter({
+const roboto = Roboto({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-roboto',
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  display: 'swap',
-});
+// Runs before first paint: use the saved theme, else the system setting, and follow system changes until a choice is saved.
+// Also marks the page as animated, which hides scroll reveals. If the scripts never load, the mark is removed so nothing stays hidden.
+const themeScript = `(function(){var q=matchMedia('(prefers-color-scheme: dark)');function s(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.classList.toggle('dark',t?t==='dark':q.matches)}s();q.addEventListener('change',s);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion');setTimeout(function(){if(!d.dataset.effects)d.classList.remove('motion')},4000)}})()`;
 
 export const viewport: Viewport = {
-  themeColor: '#09090b',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaff' },
+    { media: '(prefers-color-scheme: dark)', color: '#111726' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -52,8 +54,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
+      // No SVG here: browsers would scale it to 16px, where the cube blurs. The .ico holds a hand-drawn 16px version.
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
@@ -284,9 +288,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${plusJakartaSans.variable}`}
+      suppressHydrationWarning
+      className={`scroll-smooth ${roboto.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.credly.com" />
@@ -295,8 +301,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="bg-zinc-950 text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+      <body className="text-ink antialiased selection:bg-violet-200 selection:text-gray-900 overflow-x-hidden">
         {children}
+        <Effects />
       </body>
     </html>
   );

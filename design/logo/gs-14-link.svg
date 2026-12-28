@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Linked GS</title>
+  <path d="M74 63A65 65 0 0 0 74 193V163A35 35 0 0 1 74 93Z"/><path d="M73 63H114V93H73Z"/><path d="M73 163H107V193H73Z"/><path d="M106 193A45 45 0 0 0 151 148V113H121V148A15 15 0 0 1 106 163Z"/><path d="M84 113H209V143H84Z"/><path d="M172 63A40 40 0 0 0 172 143V113A10 10 0 0 1 172 93Z"/><path d="M171 63H246V93H171Z"/><path d="M208 113A40 40 0 0 1 208 193V163A10 10 0 0 0 208 143Z"/><path d="M163 163H209V193H163Z"/>
+</svg>

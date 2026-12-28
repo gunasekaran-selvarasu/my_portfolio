@@ -72,4 +72,18 @@ test.describe('SEO, Metadata, Structured Data & Robots/Sitemap', () => {
 
     await expect(page).toHaveURL(/\/$/);
   });
+
+  test('Every icon and the social image loads', async ({ page, request }) => {
+    await page.goto('/');
+    const linked = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+    expect(linked.some((href) => href.includes('favicon.ico'))).toBe(true);
+
+    const manifest = await (await request.get('/site.webmanifest')).json();
+    const files = [...linked, ...manifest.icons.map((icon: { src: string }) => icon.src), '/og-image.png'];
+    for (const file of files) {
+      const response = await request.get(file);
+      expect(response.status(), file).toBe(200);
+      expect(response.headers()['content-type'], file).toContain('image/');
+    }
+  });
 });

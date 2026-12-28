@@ -1,181 +1,142 @@
 'use client';
 
-import { m as motion } from 'framer-motion';
-import { ArrowUpRight, Award, Zap, Code, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Braces, Cloud, Database, Github, Linkedin, Mail, Server } from 'lucide-react';
+import Counter from './Counter';
+import RoleTyper from './RoleTyper';
+import { projects } from '../data/projects';
+
+const technologies = ['React.js', 'Next.js', 'Node.js', 'TypeScript', 'MySQL', 'AWS'];
+
+const socialLinks = [
+  { href: 'https://github.com/gunasekaran-selvarasu', label: 'GitHub', Icon: Github },
+  { href: 'https://linkedin.com/in/gunasekaran-selvarasu', label: 'LinkedIn', Icon: Linkedin },
+];
+
+const orbitIcons = [
+  { Icon: Database, position: 'top-0 left-1/2 -mt-5.5 -ml-5.5', tile: 'from-blue-500 to-blue-700' },
+  { Icon: Cloud, position: 'top-1/2 right-0 -mt-5.5 -mr-5.5', tile: 'from-sky-500 to-indigo-600' },
+  { Icon: Braces, position: 'bottom-0 left-1/2 -mb-5.5 -ml-5.5', tile: 'from-indigo-500 to-indigo-700' },
+  { Icon: Server, position: 'top-1/2 left-0 -mt-5.5 -ml-5.5', tile: 'from-violet-500 to-purple-700' },
+];
+
+const delay = (seconds: number) => ({ '--d': `${seconds}s` }) as React.CSSProperties;
+
+/** The photo with its background removed. The ring crops the shoulders, and the head rises above it. */
+function Portrait({ headOnly = false }: { headOnly?: boolean }) {
+  return (
+    <div className={`pointer-events-none absolute inset-x-1.5 bottom-1.5 h-[116%] overflow-hidden rounded-b-full ${headOnly ? 'head-only' : ''}`} aria-hidden={headOnly || undefined}>
+      <picture>
+        <source srcSet="/profile/gunasekaran_selvarasu_cutout.avif" type="image/avif" />
+        <img
+          src="/profile/gunasekaran_selvarasu_cutout.webp"
+          alt={headOnly ? '' : 'Gunasekaran Selvarasu'}
+          width={720}
+          height={720}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="depth-front absolute -bottom-[3%] left-[-10%] h-auto w-[120%] max-w-none"
+        />
+      </picture>
+    </div>
+  );
+}
 
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 25, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: 'spring' as const, stiffness: 120, damping: 18 },
-    },
-  };
-
   const handleScrollTo = (id: string) => {
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-
-  const metrics = [
-    { label: 'Fullstack Experience', value: '5+ Years', icon: Code, color: 'text-indigo-400' },
-    { label: 'Enterprise & SaaS', value: '15+ Projects', icon: Zap, color: 'text-cyan-400' },
-    { label: 'MERN & Relational SQL', value: 'Production', icon: Award, color: 'text-purple-400' },
-    { label: 'AWS Certification', value: 'Cloud Practitioner', icon: ShieldCheck, color: 'text-amber-400' },
-  ];
 
   return (
-    <section
-      id="about"
-      className="relative min-h-[92svh] flex items-center justify-center pt-24 pb-16 overflow-hidden scroll-mt-20"
-      aria-label="About and Introduction"
-    >
-      {/* Background Gradients */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-indigo-500/10 glow-blur opacity-60" />
-        <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[400px] h-[400px] rounded-full bg-cyan-500/10 glow-blur opacity-60" />
-        <div className="absolute top-1/3 right-1/3 w-[300px] h-[300px] rounded-full bg-purple-500/5 glow-blur opacity-40" />
+    <section id="about" className="scroll-mt-20 pt-28 pb-16 lg:pt-36 lg:pb-24" aria-label="About and Introduction">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+        <div>
+          <p className="enter text-2xl text-ink-soft sm:text-3xl">Hi, I'm</p>
+          <h1 className="enter" style={delay(0.08)}>
+            <span className="block text-[clamp(2.9rem,13.5vw,4.5rem)] leading-[1.02] font-black tracking-[-0.03em] lg:text-[clamp(4.5rem,7vw,5.75rem)]">
+              Gunasekaran <span className="block">Selvarasu</span>
+            </span>{' '}
+            <span className="sr-only">Senior Fullstack Developer</span>
+            <RoleTyper />
+          </h1>
 
-        {/* Subtle grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-      </div>
+          <p style={delay(0.16)} className="enter mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-soft">
+            I build FSqlStudio, a SQL IDE for Oracle Fusion Cloud. Before that: SaaS platforms, dashboards and online
+            stores, from database to interface.
+          </p>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-        >
-          {/* Left Column: Text & CTA Content with Stagger Animations */}
-          <div className="col-span-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-            {/* AWS Certification Tagline */}
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs md:text-sm font-semibold tracking-wide mb-6 shadow-sm backdrop-blur-md"
-            >
-              <ShieldCheck className="w-4.5 h-4.5 text-indigo-400 animate-pulse" aria-hidden="true" />
-              <span>AWS CERTIFIED CLOUD PRACTITIONER</span>
-            </motion.div>
+          <ul style={delay(0.24)} className="enter mt-6 flex flex-wrap gap-2" aria-label="Main technologies">
+            {technologies.map((name) => (
+              <li key={name} className="skill-chip rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-bold">{name}</li>
+            ))}
+          </ul>
 
-            {/* Headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6"
-            >
-              Gunasekaran Selvarasu
-              <span className="block mt-2 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                Senior Fullstack Developer
-              </span>
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              variants={itemVariants}
-              className="text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-relaxed max-w-2xl mb-10"
-            >
-              Architecting end-to-end fullstack platforms with React.js, Next.js (SSR), Node.js, TypeScript, and MongoDB/MySQL databases.
-              5+ years of delivering enterprise-grade SaaS, secure API services, and cloud-native solutions.
-            </motion.p>
-
-            {/* CTAs with Spring Interactions */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 mb-4 w-full sm:w-auto"
-            >
-              <button
-                onClick={() => handleScrollTo('#projects')}
-                className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm md:text-base font-semibold bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white shadow-xl shadow-indigo-500/15 hover:shadow-indigo-500/25 transition-all duration-300 active:scale-95 group cursor-pointer"
-                aria-label="View Featured Work and Projects"
-              >
-                <span>View Featured Work</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-              </button>
-              <button
-                onClick={() => handleScrollTo('#contact')}
-                className="flex items-center justify-center px-8 py-4 rounded-full text-sm md:text-base font-semibold border border-zinc-700/80 text-zinc-200 hover:text-white hover:bg-zinc-800/30 hover:border-zinc-500/50 backdrop-blur-sm transition-all duration-300 active:scale-95 cursor-pointer"
-                aria-label="Get in Touch with Gunasekaran"
-              >
-                Get in Touch
-              </button>
-            </motion.div>
+          <div style={delay(0.32)} className="enter mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => handleScrollTo('#projects')} className="btn btn-primary shine group">
+              See all projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => handleScrollTo('#contact')} className="btn btn-secondary">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Get in touch
+            </button>
+            {socialLinks.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={`${label} (opens in new tab)`}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
           </div>
+        </div>
 
-          {/* Right Column: Profile Photo Card with Fluid Entrance & Glow Animation */}
-          <div className="col-span-1 lg:col-span-5 flex justify-center lg:justify-end">
-            <motion.div
-              variants={itemVariants}
-              className="relative group cursor-pointer"
-            >
-              {/* Ambient glow backdrop */}
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-500 opacity-20 blur-2xl group-hover:opacity-45 group-hover:blur-3xl transition-all duration-500 scale-95" aria-hidden="true" />
-
-              {/* Image Frame Card */}
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[320px] lg:h-[320px] xl:w-[360px] xl:h-[360px] rounded-full p-[3px] bg-gradient-to-tr from-zinc-800/60 via-zinc-700/60 to-zinc-800/60 group-hover:from-indigo-500 group-hover:via-purple-500 group-hover:to-cyan-500 transition-all duration-500 shadow-2xl shadow-black/80 overflow-hidden">
-                <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900/90">
-                  <picture>
-                    <source srcSet="/profile/gunasekaran_selvarasu.avif" type="image/avif" />
-                    <source srcSet="/profile/gunasekaran_selvarasu.webp" type="image/webp" />
-                    <img
-                      src="/profile/gunasekaran_selvarasu.webp"
-                      alt="Gunasekaran Selvarasu - Senior Fullstack Developer"
-                      width={360}
-                      height={360}
-                      loading="eager"
-                      decoding="async"
-                      fetchPriority="high"
-                      style={{ aspectRatio: '1 / 1' }}
-                      className="w-full h-full object-cover object-top scale-100 group-hover:scale-103 transition-transform duration-500 ease-out"
-                    />
-                  </picture>
+        {/* Portrait with floating cards. Padding reserves the space the cards hang into. */}
+        <div className="relative mx-auto w-full max-w-[21rem] pt-36 pb-14 sm:max-w-md sm:pt-40">
+          <div className="enter-photo relative mx-auto aspect-square w-[84%]">
+            {/* The layers shift by different amounts as this tilts, which gives the depth */}
+            <div data-tilt="depth" className="relative h-full rounded-full">
+              <div className="brand-gradient morph absolute -inset-5 rounded-full opacity-20" aria-hidden="true" />
+              <div className="brand-gradient photo-ring absolute inset-0 rounded-full p-1.5 shadow-2xl shadow-indigo-900/20" aria-hidden="true">
+                <div className="photo-disc h-full rounded-full" />
+              </div>
+              <Portrait />
+              <div className="depth-mid absolute inset-0" aria-hidden="true">
+                <div className="orbit absolute inset-0">
+                  {orbitIcons.map(({ Icon, position, tile }) => (
+                    <span key={position} className={`absolute flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br text-white shadow-lg ${position} ${tile}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                  ))}
                 </div>
               </div>
-            </motion.div>
+              {/* The head again, above the icons, so they pass behind it */}
+              <Portrait headOnly />
+            </div>
           </div>
 
-          {/* Quick Metrics Bar (Bottom anchor spanning all columns) */}
-          <motion.div
-            variants={itemVariants}
-            className="relative col-span-1 lg:col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-4 w-full pt-8 mt-8"
-          >
-            {/* Faded Divider */}
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800/80 to-transparent" aria-hidden="true" />
-            {metrics.map((metric, i) => {
-              const IconComponent = metric.icon;
-              return (
-                <div
-                  key={i}
-                  className="glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center relative group overflow-hidden border border-zinc-800/40 hover:border-zinc-700/50 transition-colors duration-300"
-                >
-                  <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
-                  <div className="p-3 bg-zinc-900/50 rounded-xl mb-3 text-zinc-400 group-hover:text-white transition-colors">
-                    <IconComponent className={`w-5 h-5 ${metric.color}`} aria-hidden="true" />
-                  </div>
-                  <span className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                    {metric.value}
-                  </span>
-                  <span className="text-xs sm:text-sm text-zinc-400 font-medium mt-1">
-                    {metric.label}
-                  </span>
-                </div>
-              );
-            })}
-          </motion.div>
-        </motion.div>
+          <div className="surface float absolute -top-2 right-0 sm:-right-6 px-4 py-3 sm:px-5 sm:py-4" aria-hidden="true">
+            <div className="mb-2 flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
+            </div>
+            <pre className="font-mono text-xs leading-relaxed sm:text-sm">
+              <span className="font-bold text-link">function</span> App() {'{\n'}
+              {'  '}<span className="font-bold text-link">return</span> <span className="text-purple-700 dark:text-purple-300">{'<YourIdea />'}</span>;{'\n}'}
+            </pre>
+          </div>
+
+          <dl className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-2 sm:gap-3">
+            {([
+              [<Counter key="years" to={5} suffix="+" />, 'years'],
+              [<Counter key="projects" to={projects.length} suffix="+" />, 'projects'],
+              ['AWS', 'certified'],
+            ] as const).map(([value, label]) => (
+              <div key={label} className="surface flex flex-col-reverse px-3 py-3 text-center">
+                <dt className="text-sm text-ink-soft">{label}</dt>
+                <dd className="text-gradient text-2xl font-black sm:text-3xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

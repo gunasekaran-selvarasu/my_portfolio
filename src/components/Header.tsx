@@ -2,10 +2,35 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { m as motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github, Linkedin, FileText } from 'lucide-react';
+import { m as motion, AnimatePresence, LazyMotion, domAnimation } from 'framer-motion';
+import { Menu, X, Github, Linkedin, Moon, Sun, FileText } from 'lucide-react';
+import LogoMark from './LogoMark';
 
 const resumeUrl = '/Gunasekaran_Selvarasu_FullStack_Resume.pdf';
+
+const profileLinks = [
+  { href: 'https://github.com/gunasekaran-selvarasu', label: "Gunasekaran's GitHub Profile (opens in new tab)", Icon: Github },
+  { href: 'https://linkedin.com/in/gunasekaran-selvarasu', label: "Gunasekaran's LinkedIn Profile (opens in new tab)", Icon: Linkedin },
+];
+
+function ThemeToggle() {
+  const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Storage can be blocked; the choice then lasts until the page is reloaded
+    }
+  };
+
+  // Icons switch in CSS, so the right one shows before React loads
+  return (
+    <button type="button" onClick={toggleTheme} className="icon-btn group" aria-label="Switch between light and dark theme">
+      <Moon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-12 dark:hidden" aria-hidden="true" />
+      <Sun className="hidden h-5 w-5 transition-transform duration-300 group-hover:rotate-45 dark:block" aria-hidden="true" />
+    </button>
+  );
+}
 
 interface HeaderProps {
   activeSection: string;
@@ -82,9 +107,9 @@ export default function Header({ activeSection }: HeaderProps) {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
+    { name: 'Services', href: '#cloud' },
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Cloud & Architecture', href: '#cloud' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -122,32 +147,28 @@ export default function Header({ activeSection }: HeaderProps) {
   };
 
   return (
-    <>
-      <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? 'bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/40 shadow-lg shadow-zinc-950/20'
-          : 'bg-transparent border-b border-transparent'
+    <LazyMotion features={domAnimation} strict>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${scrolled
+          ? 'border-line bg-card/85 backdrop-blur-md'
+          : 'border-transparent'
           }`}
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
       >
-        <div className={`max-w-7xl mx-auto px-6 flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-4' : 'py-6'}`}>
-          {/* Logo */}
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6">
           <a
             href="/"
             onClick={handleLogoClick}
-            className="text-2xl font-bold tracking-tight text-white flex items-center gap-1 group"
+            className="group flex items-center gap-3"
             aria-label="Gunasekaran Selvarasu Portfolio Homepage"
           >
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent group-hover:opacity-85 transition-opacity">
-              Gunasekaran
+            <LogoMark className="h-11 w-auto shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
+            <span className="leading-tight">
+              <span className="block text-lg font-black">Gunasekaran</span>
+              <span className="block text-sm text-ink-soft">Fullstack developer</span>
             </span>
-            <span className="text-indigo-500 font-extrabold group-hover:translate-x-0.5 transition-transform">.dev</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-zinc-900/40 border border-zinc-800/50 rounded-full px-2 py-1.5 backdrop-blur-sm" aria-label="Desktop Main Navigation">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Desktop Main Navigation">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -155,71 +176,42 @@ export default function Header({ activeSection }: HeaderProps) {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
-                    }`}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`nav-link font-medium ${isActive ? 'text-link' : 'hover:text-link'}`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-zinc-800/60 rounded-full -z-10 border border-zinc-700/30"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
                   {link.name}
                 </a>
               );
             })}
           </nav>
 
-          {/* CTA & External Links */}
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href="https://github.com/gunasekaran-selvarasu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-zinc-400 hover:text-white transition-colors hover:bg-zinc-900/60 rounded-full border border-zinc-800/30"
-              aria-label="Gunasekaran's GitHub Profile (opens in new tab)"
-            >
-              <Github className="w-5 h-5" aria-hidden="true" />
-            </a>
-            <a
-              href="https://linkedin.com/in/gunasekaran-selvarasu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-zinc-400 hover:text-white transition-colors hover:bg-zinc-900/60 rounded-full border border-zinc-800/30"
-              aria-label="Gunasekaran's LinkedIn Profile (opens in new tab)"
-            >
-              <Linkedin className="w-5 h-5" aria-hidden="true" />
-            </a>
-
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
             <a
               href={resumeUrl}
               download="Gunasekaran_Selvarasu_Resume_Fullstack.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white shadow-md shadow-indigo-500/10 hover:shadow-indigo-500/20 active:scale-95 transition-all"
+              className="btn btn-primary shine hidden! lg:inline-flex!"
               aria-label="Download Gunasekaran's Resume (PDF)"
             >
-              <FileText className="w-4 h-4" aria-hidden="true" />
-              <span>Resume</span>
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              Resume
             </a>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setIsOpen(true)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              className="icon-btn lg:hidden!"
+              aria-label="Toggle navigation menu"
+            >
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setIsOpen(true)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            className="lg:hidden p-2 text-zinc-400 hover:text-white focus:outline-none hover:bg-zinc-900/60 rounded-lg border border-zinc-800"
-            aria-label="Toggle navigation menu"
-          >
-            <Menu className="w-6 h-6" aria-hidden="true" />
-          </button>
         </div>
-
-      </motion.header>
+      </header>
 
       {/* Mobile Navigation Drawer: kept outside the header, whose backdrop-filter would otherwise contain fixed children */}
       <AnimatePresence>
@@ -232,7 +224,7 @@ export default function Header({ activeSection }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] bg-black/60 lg:hidden"
             aria-hidden="true"
           />
         )}
@@ -248,20 +240,15 @@ export default function Header({ activeSection }: HeaderProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="lg:hidden fixed inset-y-0 left-0 z-[70] w-4/5 max-w-xs bg-zinc-950 border-r border-zinc-800/60 shadow-2xl shadow-black/50 overflow-y-auto overscroll-contain"
+            className="fixed inset-y-0 left-0 z-[70] w-4/5 max-w-xs overflow-y-auto overscroll-contain bg-card lg:hidden"
           >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-900">
-              <span className="text-lg font-bold tracking-tight text-white">Menu</span>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-900/60 rounded-lg border border-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50"
-                aria-label="Close navigation menu"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
+            <div className="flex h-20 items-center justify-between px-5">
+              <span className="text-lg font-black">Menu</span>
+              <button type="button" onClick={() => setIsOpen(false)} className="icon-btn" aria-label="Close navigation menu">
+                <X className="h-6 w-6" aria-hidden="true" />
               </button>
             </div>
-            <nav className="px-6 py-6 flex flex-col gap-4" aria-label="Mobile Navigation">
+            <nav className="flex flex-col px-5 pb-6" aria-label="Mobile Navigation">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href.slice(1);
                 return (
@@ -269,47 +256,35 @@ export default function Header({ activeSection }: HeaderProps) {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`py-2 text-lg font-medium border-b border-zinc-900 transition-colors ${isActive ? 'text-white pl-2 border-l-2 border-l-indigo-500' : 'text-zinc-400 hover:text-white'
-                      }`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`-mx-2 rounded-xl px-3 py-3 text-lg font-medium ${isActive ? 'bg-link/10 text-link' : 'hover:bg-well'}`}
                   >
                     {link.name}
                   </a>
                 );
               })}
-              <div className="flex items-center gap-4 mt-4 pt-4 border-t border-zinc-900">
-                <a
-                  href="https://github.com/gunasekaran-selvarasu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 text-zinc-400 hover:text-white transition-colors bg-zinc-900/40 rounded-full flex-1 flex justify-center border border-zinc-800/50"
-                  aria-label="Gunasekaran's GitHub Profile (opens in new tab)"
-                >
-                  <Github className="w-6 h-6" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/gunasekaran-selvarasu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 text-zinc-400 hover:text-white transition-colors bg-zinc-900/40 rounded-full flex-1 flex justify-center border border-zinc-800/50"
-                  aria-label="Gunasekaran's LinkedIn Profile (opens in new tab)"
-                >
-                  <Linkedin className="w-6 h-6" aria-hidden="true" />
-                </a>
-              </div>
               <a
                 href={resumeUrl}
                 download="Gunasekaran_Selvarasu_Resume_Fullstack.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full text-center py-3.5 mt-2 rounded-xl text-base font-semibold bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/10"
+                className="btn btn-primary shine mt-6"
                 aria-label="Download Gunasekaran's Resume (PDF)"
               >
-                Download Resume
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Download resume
               </a>
+              <div className="mt-4 flex gap-3">
+                {profileLinks.map(({ href, label, Icon }) => (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={label}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </LazyMotion>
   );
 }
