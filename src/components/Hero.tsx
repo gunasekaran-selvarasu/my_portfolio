@@ -67,7 +67,7 @@ export default function Hero() {
 
           <ul style={delay(0.24)} className="enter mt-6 flex flex-wrap gap-2" aria-label="Main technologies">
             {technologies.map((name) => (
-              <li key={name} className="skill-chip rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-bold">{name}</li>
+              <li key={name} className="skill-chip rounded-full border border-line bg-card px-3.5 py-1.5 text-sm font-bold hover:text-link">{name}</li>
             ))}
           </ul>
 

@@ -163,7 +163,7 @@ export default function Header({ activeSection }: HeaderProps) {
           >
             <LogoMark className="h-11 w-auto shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
             <span className="leading-tight">
-              <span className="block text-lg font-black">Gunasekaran</span>
+              <span className="block text-lg font-black">Gunasekaran Selvarasu</span>
               <span className="block text-sm text-ink-soft">Fullstack developer</span>
             </span>
           </a>
